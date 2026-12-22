@@ -4,6 +4,8 @@ const STORAGE_KEYS = {
   beats: 'soundforge_saved_beats_v1',
   songs: 'soundforge_saved_songs_v1',
   progress: 'soundforge_teach_progress_v1',
+  users: 'musicallyperfection_users_v1',
+  session: 'musicallyperfection_session_v1',
 };
 
 const state = {
@@ -75,6 +77,7 @@ function switchTab(tabId) {
   $$('.tab-panel').forEach((panel) => {
     panel.classList.toggle('active', panel.id === `tab-${tabId}`);
   });
+  if (tabId === 'account') renderAccountUI();
 }
 
 // ==================== SEQUENCER & TRANSPORT ====================
@@ -510,11 +513,11 @@ function startVisualizer() {
 
     analyser.getByteFrequencyData(data);
     const bars = 12;
+    const palette = ['#39ff14', '#00ff9c', '#67e8f9', '#7dd3fc', '#bf5af2', '#a855f7'];
     for (let i = 0; i < bars; i++) {
       const v = data[i * 2] / 255;
       const h = Math.max(2, Math.round(v * (canvas.height - 4)));
-      const hue = 35 + i * 16;
-      ctx.fillStyle = `hsl(${hue}, 88%, 58%)`;
+      ctx.fillStyle = palette[i % palette.length];
       ctx.fillRect(i * 7 + 3, canvas.height - h - 2, 4, h);
     }
   }
@@ -826,9 +829,9 @@ function renderRhythmLessons() {
       <h4>${lesson.name} <span class="badge-muted">${lesson.bpm} BPM</span></h4>
       <p class="hint-text">${lesson.desc}</p>
       <div>
-        ${makeRow('KICK', lesson.kick, '#f59e0b')}
-        ${makeRow('SNARE', lesson.snare, '#f97316')}
-        ${makeRow('HAT', lesson.hihat, '#facc15')}
+        ${makeRow('KICK', lesson.kick, '#39ff14')}
+        ${makeRow('SNARE', lesson.snare, '#bf5af2')}
+        ${makeRow('HAT', lesson.hihat, '#67e8f9')}
       </div>
       <div class="inline-row">
         <button class="btn btn-xs btn-secondary hear-btn">▶ Hear Groove</button>
@@ -1376,8 +1379,236 @@ function bindEvents() {
   });
 }
 
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.users) || '[]'); }
+  catch { return []; }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+}
+
+function getCurrentUser() {
+  const email = localStorage.getItem(STORAGE_KEYS.session);
+  if (!email) return null;
+  return getUsers().find((u) => u.email === email) || null;
+}
+
+async function hashPassword(password, salt) {
+  const input = `${salt}:${password}`;
+  if (window.crypto && window.crypto.subtle) {
+    const enc = new TextEncoder().encode(input);
+    const buf = await window.crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Fallback hash for non-secure contexts
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function makeSalt() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const arr = new Uint8Array(12);
+    window.crypto.getRandomValues(arr);
+    return Array.from(arr).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function setAuthMode(mode) {
+  const isSignIn = mode === 'signin';
+  $('#authModeSignIn').classList.toggle('active', isSignIn);
+  $('#authModeSignUp').classList.toggle('active', !isSignIn);
+  $('#signInForm').classList.toggle('hidden', !isSignIn);
+  $('#signUpForm').classList.toggle('hidden', isSignIn);
+  $('#signInError').classList.add('hidden');
+  $('#signUpError').classList.add('hidden');
+}
+
+function showAuthError(elId, msg) {
+  const el = $(`#${elId}`);
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function updatePasswordStrength(pw) {
+  const fill = $('#pwStrengthFill');
+  const label = $('#pwStrengthLabel');
+  let score = 0;
+  if (pw.length >= 6) score++;
+  if (pw.length >= 10) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^a-zA-Z0-9]/.test(pw)) score++;
+
+  if (!pw) {
+    fill.style.width = '0%';
+    label.textContent = 'Use 6+ characters with numbers or symbols for stronger security.';
+  } else if (score <= 1) {
+    fill.style.width = '30%';
+    fill.style.background = '#d946ef';
+    label.textContent = 'Weak — try adding numbers or extra length.';
+  } else if (score <= 2) {
+    fill.style.width = '65%';
+    fill.style.background = '#67e8f9';
+    label.textContent = 'Good password!';
+  } else {
+    fill.style.width = '100%';
+    fill.style.background = '#39ff14';
+    label.textContent = 'Strong password!';
+  }
+}
+
+function renderAccountUI() {
+  const user = getCurrentUser();
+  const tabBtn = $('.tab-btn-account');
+  const tabLabel = $('#accountTabLabel');
+  const tabIcon = $('#accountTabIcon');
+  const authWrap = $('#authCardWrap');
+  const dashboard = $('#accountDashboard');
+
+  if (!user) {
+    tabBtn.classList.remove('signed-in');
+    tabIcon.textContent = '🔐';
+    tabLabel.textContent = 'Sign In / Sign Up';
+    authWrap.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    return;
+  }
+
+  const firstName = user.name.trim().split(/\s+/)[0];
+  tabBtn.classList.add('signed-in');
+  tabIcon.textContent = '👤';
+  tabLabel.textContent = firstName;
+
+  authWrap.classList.add('hidden');
+  dashboard.classList.remove('hidden');
+
+  const initials = user.name
+    .trim()
+    .split(/\s+/)
+    .map((p) => p[0] || '')
+    .join('')
+    .toUpperCase()
+    .slice(0, 2) || 'MP';
+
+  $('#profileAvatar').textContent = initials;
+  $('#profileName').textContent = user.name;
+  $('#profileRoleBadge').textContent = user.role || 'Producer';
+  $('#profileEmail').textContent = user.email;
+  $('#profileJoined').textContent = `Member since ${user.joined || 'today'}`;
+  $('#editProfileName').value = user.name;
+  $('#editProfileRole').value = user.role || 'Producer';
+
+  const savedBeats = getSavedBeats().length;
+  const savedSongs = getSavedSongs().length;
+  const prog = JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || '{}');
+  const doneCount = Object.values(prog).filter(Boolean).length;
+  $('#statSavedBeats').textContent = String(savedBeats);
+  $('#statSavedSongs').textContent = String(savedSongs);
+  $('#statLessonsDone').textContent = `${doneCount} / 5`;
+}
+
+function bindAccountEvents() {
+  $('#authModeSignIn').addEventListener('click', () => setAuthMode('signin'));
+  $('#authModeSignUp').addEventListener('click', () => setAuthMode('signup'));
+  $('#jumpToSignUpBtn').addEventListener('click', () => setAuthMode('signup'));
+  $('#jumpToSignInBtn').addEventListener('click', () => setAuthMode('signin'));
+
+  $$('.toggle-pw-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = $(`#${btn.dataset.target}`);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
+    });
+  });
+
+  $('#signUpPassword').addEventListener('input', (e) => {
+    updatePasswordStrength(e.target.value);
+  });
+
+  $('#signUpForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('#signUpName').value.trim();
+    const email = $('#signUpEmail').value.trim().toLowerCase();
+    const pw = $('#signUpPassword').value;
+    const confirm = $('#signUpConfirm').value;
+
+    if (name.length < 2) return showAuthError('signUpError', 'Please enter your name (at least 2 characters).');
+    if (!email.includes('@')) return showAuthError('signUpError', 'Please enter a valid email address.');
+    if (pw.length < 6) return showAuthError('signUpError', 'Password must be at least 6 characters long.');
+    if (pw !== confirm) return showAuthError('signUpError', 'Passwords do not match. Please double-check.');
+
+    const users = getUsers();
+    if (users.some((u) => u.email === email)) {
+      return showAuthError('signUpError', 'An account with this email already exists. Try signing in instead!');
+    }
+
+    const salt = makeSalt();
+    const passwordHash = await hashPassword(pw, salt);
+    users.push({
+      name,
+      email,
+      salt,
+      passwordHash,
+      role: 'Producer',
+      joined: new Date().toLocaleDateString(),
+    });
+    saveUsers(users);
+    localStorage.setItem(STORAGE_KEYS.session, email);
+    $('#signUpForm').reset();
+    updatePasswordStrength('');
+    renderAccountUI();
+    toast(`🎉 Welcome to MusicallyPerfection, ${name}!`);
+  });
+
+  $('#signInForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('#signInEmail').value.trim().toLowerCase();
+    const pw = $('#signInPassword').value;
+    const user = getUsers().find((u) => u.email === email);
+    if (!user) return showAuthError('signInError', 'No account found for that email. Try Sign Up first!');
+
+    const checkHash = await hashPassword(pw, user.salt);
+    if (checkHash !== user.passwordHash) {
+      return showAuthError('signInError', 'Incorrect password. Please try again.');
+    }
+
+    localStorage.setItem(STORAGE_KEYS.session, email);
+    $('#signInForm').reset();
+    renderAccountUI();
+    toast(`👋 Welcome back, ${user.name}!`);
+  });
+
+  $('#signOutBtn').addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEYS.session);
+    setAuthMode('signin');
+    renderAccountUI();
+    toast('Signed out of your account.');
+  });
+
+  $('#updateProfileForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = localStorage.getItem(STORAGE_KEYS.session);
+    if (!email) return;
+    const users = getUsers();
+    const idx = users.findIndex((u) => u.email === email);
+    if (idx === -1) return;
+    users[idx].name = $('#editProfileName').value.trim() || users[idx].name;
+    users[idx].role = $('#editProfileRole').value;
+    saveUsers(users);
+    renderAccountUI();
+    toast('✅ Profile updated!');
+  });
+}
+
 function init() {
   bindEvents();
+  bindAccountEvents();
   loadPreset('afrobeats', false);
   renderDrumPads();
   renderLivePiano();
@@ -1402,6 +1633,9 @@ function init() {
   renderFAQs();
   generateChallenge();
   updateAudioStatus();
+
+  // Account initial state
+  renderAccountUI();
 }
 
 document.addEventListener('DOMContentLoaded', init);

@@ -71,78 +71,78 @@ function midiToNote(midi) {
 const INSTRUMENTS = [
   // Drums & Percussion (6)
   {
-    id: 'kick', name: 'Kick Drum', category: 'drums', catLabel: 'Drums', color: '#f59e0b',
+    id: 'kick', name: 'Kick Drum', category: 'drums', catLabel: 'Drums', color: '#39ff14',
     defaultVol: 0.95, pitched: false, padKey: '1', freqRange: [1, 18], freqLabel: '40–120 Hz (Sub / Punch)',
     role: 'Anchors the heartbeat and low-end groove of your track. Sidechain bass slightly to let it cut through.'
   },
   {
-    id: 'snare', name: 'Snare Drum', category: 'drums', catLabel: 'Drums', color: '#f97316',
+    id: 'snare', name: 'Snare Drum', category: 'drums', catLabel: 'Drums', color: '#bf5af2',
     defaultVol: 0.85, pitched: false, padKey: '2', freqRange: [18, 65], freqLabel: '180 Hz–5 kHz (Snap & Body)',
     role: 'Drives the backbeat (usually on beats 2 and 4). Defines how energetic or laid-back the song feels.'
   },
   {
-    id: 'clap', name: 'Hand Clap', category: 'drums', catLabel: 'Drums', color: '#fb7185',
+    id: 'clap', name: 'Hand Clap', category: 'drums', catLabel: 'Drums', color: '#67e8f9',
     defaultVol: 0.72, pitched: false, padKey: '3', freqRange: [30, 72], freqLabel: '800 Hz–6 kHz (Crack)',
     role: 'Adds human width and excitement to snares or replaces them in House, Pop, and Trap beats.'
   },
   {
-    id: 'hihat', name: 'Hi-Hat (Closed)', category: 'drums', catLabel: 'Drums', color: '#facc15',
+    id: 'hihat', name: 'Hi-Hat (Closed)', category: 'drums', catLabel: 'Drums', color: '#4ade80',
     defaultVol: 0.58, pitched: false, padKey: '4', freqRange: [68, 98], freqLabel: '6–14 kHz (Crisp Air)',
     role: 'Provides rhythmic momentum and subdivision—eighth notes for chill, fast triplet rolls for Trap.'
   },
   {
-    id: 'openhat', name: 'Hi-Hat (Open)', category: 'drums', catLabel: 'Drums', color: '#fde047',
+    id: 'openhat', name: 'Hi-Hat (Open)', category: 'drums', catLabel: 'Drums', color: '#7dd3fc',
     defaultVol: 0.45, pitched: false, padKey: '5', freqRange: [60, 98], freqLabel: '4–15 kHz (Sizzle)',
     role: 'Creates lift on off-beats and transitions. Great right before a beat drop or chorus.'
   },
   {
-    id: 'perc', name: 'Rim / Conga', category: 'drums', catLabel: 'Perc', color: '#fb923c',
+    id: 'perc', name: 'Rim / Conga', category: 'drums', catLabel: 'Perc', color: '#00ff9c',
     defaultVol: 0.65, pitched: true, defaultNote: 'G3', padKey: '6', freqRange: [24, 58], freqLabel: '220 Hz–2.5 kHz (Woody)',
     role: 'Brings syncopated bounce to Afrobeats, Reggaeton, and Lo-Fi rhythms.'
   },
 
   // Bass (2)
   {
-    id: 'sub808', name: '808 Sub Bass', category: 'bass', catLabel: 'Bass', color: '#ef4444',
+    id: 'sub808', name: '808 Sub Bass', category: 'bass', catLabel: 'Bass', color: '#d946ef',
     defaultVol: 0.85, pitched: true, defaultNote: 'C2', padKey: '7', freqRange: [2, 22], freqLabel: '35–180 Hz (Deep Sub)',
     role: 'Carries both rhythm and harmony in Hip-Hop, Trap, and R&B. Keep notes sparse so it breathes.'
   },
   {
-    id: 'synthbass', name: 'Synth Bass', category: 'bass', catLabel: 'Bass', color: '#ec4899',
+    id: 'synthbass', name: 'Synth Bass', category: 'bass', catLabel: 'Bass', color: '#a855f7',
     defaultVol: 0.72, pitched: true, defaultNote: 'C2', padKey: '8', freqRange: [6, 36], freqLabel: '60–700 Hz (Warm Bite)',
     role: 'Punchy, melodic bassline ideal for House, Synthwave, Funk, and Pop grooves.'
   },
 
   // Keys & Strings (4)
   {
-    id: 'epiano', name: 'Electric Piano', category: 'keys', catLabel: 'Keys', color: '#8b5cf6',
+    id: 'epiano', name: 'Electric Piano', category: 'keys', catLabel: 'Keys', color: '#c084fc',
     defaultVol: 0.62, pitched: true, defaultNote: 'C4', freqRange: [28, 70], freqLabel: '250 Hz–4 kHz (Mellow)',
     role: 'Warm Rhodes-style chords that fill the midrange without harshness. Essential for Lo-Fi and R&B.'
   },
   {
-    id: 'piano', name: 'Grand Keys', category: 'keys', catLabel: 'Keys', color: '#a78bfa',
+    id: 'piano', name: 'Grand Keys', category: 'keys', catLabel: 'Keys', color: '#60a5fa',
     defaultVol: 0.60, pitched: true, defaultNote: 'G4', freqRange: [22, 78], freqLabel: '180 Hz–6 kHz (Balanced)',
     role: 'Classic harmonic foundation for melodies, emotional intros, and Pop/Ballad chord progressions.'
   },
   {
-    id: 'guitar', name: 'Pluck Guitar', category: 'keys', catLabel: 'Strings', color: '#06b6d4',
+    id: 'guitar', name: 'Pluck Guitar', category: 'keys', catLabel: 'Strings', color: '#38bdf8',
     defaultVol: 0.60, pitched: true, defaultNote: 'E4', freqRange: [26, 75], freqLabel: '220 Hz–5 kHz (Sparkle)',
     role: 'Crisp plucked counter-melodies and arpeggios. Adds groove in Afrobeats, Indie, and Tropical Pop.'
   },
   {
-    id: 'pad', name: 'Warm Pad', category: 'keys', catLabel: 'Synth', color: '#3b82f6',
+    id: 'pad', name: 'Warm Pad', category: 'keys', catLabel: 'Synth', color: '#818cf8',
     defaultVol: 0.48, pitched: true, defaultNote: 'C3', freqRange: [20, 62], freqLabel: '200 Hz–3 kHz (Atmosphere)',
     role: 'Lush sustained chords that glue instruments together and paint the emotional mood.'
   },
 
   // Leads & World (2)
   {
-    id: 'lead', name: 'Synth Lead', category: 'leads', catLabel: 'Lead', color: '#10b981',
+    id: 'lead', name: 'Synth Lead', category: 'leads', catLabel: 'Lead', color: '#39ff14',
     defaultVol: 0.50, pitched: true, defaultNote: 'C5', padKey: '', freqRange: [44, 88], freqLabel: '600 Hz–8 kHz (Hook)',
     role: 'Plays the catchy melodic hook that listeners hum after the song ends.'
   },
   {
-    id: 'marimba', name: 'Marimba / Bell', category: 'leads', catLabel: 'World', color: '#14b8a6',
+    id: 'marimba', name: 'Marimba / Bell', category: 'leads', catLabel: 'World', color: '#5ce1e6',
     defaultVol: 0.58, pitched: true, defaultNote: 'G4', freqRange: [38, 84], freqLabel: '450 Hz–7 kHz (Playful)',
     role: 'Woody tuned mallet accents that add organic texture and memorable top-line motifs.'
   },

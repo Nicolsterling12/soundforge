@@ -13,10 +13,10 @@
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="10" width="3" height="8" rx="1.5" fill="#f59e0b"/>
-            <rect x="7" y="5" width="3" height="14" rx="1.5" fill="#06b6d4"/>
-            <rect x="12" y="2" width="3" height="20" rx="1.5" fill="#8b5cf6"/>
-            <rect x="17" y="7" width="3" height="11" rx="1.5" fill="#10b981"/>
+            <rect x="2" y="10" width="3" height="8" rx="1.5" fill="#39ff14"/>
+            <rect x="7" y="5" width="3" height="14" rx="1.5" fill="#67e8f9"/>
+            <rect x="12" y="2" width="3" height="20" rx="1.5" fill="#bf5af2"/>
+            <rect x="17" y="7" width="3" height="11" rx="1.5" fill="#00ff9c"/>
           </svg>
         </div>
         <div>
@@ -41,6 +41,10 @@
         <button class="tab-btn" data-tab="help" role="tab" aria-selected="false">
           <span class="tab-icon" aria-hidden="true">💡</span>
           <span>Help Me</span>
+        </button>
+        <button class="tab-btn tab-btn-account" data-tab="account" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true" id="accountTabIcon">🔐</span>
+          <span id="accountTabLabel">Sign In / Sign Up</span>
         </button>
       </nav>
 
@@ -555,6 +559,150 @@
             <h3>❓ Frequently Asked Questions</h3>
             <div id="faqAccordion" class="faq-list"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== SIGN IN / SIGN UP TAB ==================== -->
+      <section id="tab-account" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Music Account</h1>
+            <p class="subtitle">Sign in to your MusicallyPerfection account or create a new profile with your name, email, and password.</p>
+          </div>
+        </div>
+
+        <!-- Logged-Out Auth View -->
+        <div id="authCardWrap" class="auth-layout">
+          <div class="card auth-card">
+            <div class="auth-mode-switch" role="tablist" aria-label="Authentication Mode">
+              <button class="auth-mode-btn active" id="authModeSignIn" data-mode="signin" type="button">Sign In</button>
+              <button class="auth-mode-btn" id="authModeSignUp" data-mode="signup" type="button">Sign Up</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="signInForm" class="auth-form" autocomplete="on">
+              <div class="form-field">
+                <label for="signInEmail">Email Address</label>
+                <input type="email" id="signInEmail" class="input-text" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="signInPassword">Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="signInPassword" class="input-text" placeholder="Enter your password" required />
+                  <button type="button" class="toggle-pw-btn" data-target="signInPassword" aria-label="Show or hide password">Show</button>
+                </div>
+              </div>
+              <div id="signInError" class="auth-error hidden" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In to Studio</button>
+              <p class="auth-switch-hint">
+                New to MusicallyPerfection?
+                <button type="button" class="link-btn" id="jumpToSignUpBtn">Create an account</button>
+              </p>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signUpForm" class="auth-form hidden" autocomplete="on">
+              <div class="form-field">
+                <label for="signUpName">Full Name or Artist Name</label>
+                <input type="text" id="signUpName" class="input-text" placeholder="e.g., Jordan Keys" required />
+              </div>
+              <div class="form-field">
+                <label for="signUpEmail">Email Address</label>
+                <input type="email" id="signUpEmail" class="input-text" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="signUpPassword">Create Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="signUpPassword" class="input-text" placeholder="At least 6 characters" minlength="6" required />
+                  <button type="button" class="toggle-pw-btn" data-target="signUpPassword" aria-label="Show or hide password">Show</button>
+                </div>
+                <div class="pw-strength-bar"><span id="pwStrengthFill"></span></div>
+                <small id="pwStrengthLabel" class="hint-text">Use 6+ characters with numbers or symbols for stronger security.</small>
+              </div>
+              <div class="form-field">
+                <label for="signUpConfirm">Confirm Password</label>
+                <input type="password" id="signUpConfirm" class="input-text" placeholder="Re-enter your password" minlength="6" required />
+              </div>
+              <div id="signUpError" class="auth-error hidden" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Create Music Account</button>
+              <p class="auth-switch-hint">
+                Already have an account?
+                <button type="button" class="link-btn" id="jumpToSignInBtn">Sign in here</button>
+              </p>
+            </form>
+
+            <p class="auth-privacy-note">
+              🔒 Accounts are stored locally in this browser with salted SHA-256 password hashing (no external server required).
+            </p>
+          </div>
+
+          <div class="card auth-perks-card">
+            <span class="module-tag tag-green">Member Perks</span>
+            <h2>Your Creative Hub</h2>
+            <p class="hint-text">Keep your music journey organized inside MusicallyPerfection:</p>
+            <ul class="perks-list">
+              <li><span class="perk-dot dot-green"></span> Track your saved beats, custom lyrics, and Teach Me progress in one dashboard.</li>
+              <li><span class="perk-dot dot-purple"></span> Personalize your artist/producer profile name and creative role.</li>
+              <li><span class="perk-dot dot-blue"></span> Quickly switch between accounts on a shared device.</li>
+              <li><span class="perk-dot dot-green"></span> Works completely offline—passwords are hashed locally with Web Crypto SHA-256.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Signed-In Profile Dashboard -->
+        <div id="accountDashboard" class="card account-dashboard hidden">
+          <div class="profile-hero">
+            <div class="profile-avatar" id="profileAvatar">MP</div>
+            <div class="profile-identity">
+              <div class="inline-row">
+                <h2 id="profileName">Artist Name</h2>
+                <span class="status-pill" id="profileRoleBadge">Producer</span>
+              </div>
+              <p id="profileEmail" class="hint-text">you@example.com</p>
+              <small id="profileJoined" class="hint-text">Member since today</small>
+            </div>
+            <button id="signOutBtn" class="btn btn-secondary">Sign Out</button>
+          </div>
+
+          <div class="profile-stats-grid">
+            <div class="stat-tile stat-green">
+              <span class="stat-value" id="statSavedBeats">0</span>
+              <span class="stat-label">Saved Beats</span>
+            </div>
+            <div class="stat-tile stat-purple">
+              <span class="stat-value" id="statSavedSongs">0</span>
+              <span class="stat-label">Saved Songs</span>
+            </div>
+            <div class="stat-tile stat-blue">
+              <span class="stat-value" id="statLessonsDone">0 / 5</span>
+              <span class="stat-label">Teach Me Lessons</span>
+            </div>
+          </div>
+
+          <form id="updateProfileForm" class="profile-edit-form">
+            <h3>Update Profile</h3>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="editProfileName">Display / Artist Name</label>
+                <input type="text" id="editProfileName" class="input-text" required />
+              </div>
+              <div class="form-field">
+                <label for="editProfileRole">Music Role</label>
+                <select id="editProfileRole" class="input-select">
+                  <option value="Beatmaker">Beatmaker</option>
+                  <option value="Songwriter">Songwriter</option>
+                  <option value="Producer">Producer</option>
+                  <option value="Vocalist">Vocalist</option>
+                  <option value="Music Learner">Music Learner</option>
+                </select>
+              </div>
+            </div>
+            <div class="inline-row">
+              <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="beatmaker">Open Beat Maker</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="lyrics">Open Lyrics</button>
+            </div>
+          </form>
         </div>
       </section>
     </main>

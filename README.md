@@ -10,6 +10,7 @@ Built with vanilla HTML, CSS, JavaScript, and the **Web Audio API** — no build
 - **Lyrics Generator**: Generate structured songs by topic, genre, mood, structure, and rhyme scheme (`ABAB`, `AABB`, `ABCB`). Edit lines inline with syllable counts, swap individual lines while preserving rhyme families, use the built-in Rhyme Finder, copy/download `.txt`, save songs, and play your beat alongside your lyrics.
 - **Teach Me**: Interactive Scale & Chord Explorer piano, 5 iconic drum groove breakdowns (with **Send to Beat Maker**), songwriting blueprint cards, instrument frequency/role guide with live audio previews, ear-training quiz, and progress tracking.
 - **Help Me**: Real-time search, **Test Audio Engine** check, quick-start checklist, **Beat & Song Challenge Generator** (one-click apply to Beat Maker & Lyrics), **Song Doctor** troubleshooting guide, keyboard shortcuts table, and FAQs.
+- **Sign In / Sign Up**: Create a local music account with your name, email, and password (salted SHA-256 hashing via Web Crypto API), sign in/out, update your artist name & role, and track your saved beats, songs, and Teach Me progress.
 
 ## Run Locally
 
