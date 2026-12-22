@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundForge — Beat Maker, Lyrics Generator &amp; Music Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="10" width="3" height="8" rx="1.5" fill="#f59e0b"/>
+            <rect x="7" y="5" width="3" height="14" rx="1.5" fill="#06b6d4"/>
+            <rect x="12" y="2" width="3" height="20" rx="1.5" fill="#8b5cf6"/>
+            <rect x="17" y="7" width="3" height="11" rx="1.5" fill="#10b981"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">SoundForge</span>
+          <span class="brand-tag">Music Studio</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Studio Sections">
+        <button class="tab-btn active" data-tab="beatmaker" role="tab" aria-selected="true">
+          <span class="tab-icon" aria-hidden="true">🎛️</span>
+          <span>Beat Maker</span>
+        </button>
+        <button class="tab-btn" data-tab="lyrics" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">✍️</span>
+          <span>Lyrics</span>
+        </button>
+        <button class="tab-btn" data-tab="teach" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">🎓</span>
+          <span>Teach Me</span>
+        </button>
+        <button class="tab-btn" data-tab="help" role="tab" aria-selected="false">
+          <span class="tab-icon" aria-hidden="true">💡</span>
+          <span>Help Me</span>
+        </button>
+      </nav>
+
+      <!-- Global Quick Transport -->
+      <div class="global-transport">
+        <button id="globalPlayBtn" class="btn-icon-play" title="Play / Pause Beat (Space)" aria-label="Play or Pause">
+          <span id="globalPlayIcon">▶</span>
+        </button>
+        <button id="globalStopBtn" class="btn-ghost-sm" title="Stop &amp; Reset" aria-label="Stop">■</button>
+        <div class="transport-readout">
+          <span id="globalBpmDisplay">108</span>
+          <small>BPM</small>
+        </div>
+        <canvas id="miniVisualizer" width="90" height="32" aria-label="Audio level visualizer"></canvas>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== BEAT MAKER TAB ==================== -->
+      <section id="tab-beatmaker" class="tab-panel active" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Multi-Instrument Beat Maker</h1>
+            <p class="subtitle">Layer 14 synthesized instruments—drums, bass, keys, guitar, brass, and leads—with live pads, FX, and WAV export.</p>
+          </div>
+          <div class="header-actions">
+            <button id="saveProjectBtn" class="btn btn-secondary">💾 Save Beat</button>
+            <button id="loadProjectBtn" class="btn btn-secondary">📂 My Beats</button>
+            <button id="exportWavBtn" class="btn btn-primary">⬇ Export WAV</button>
+          </div>
+        </div>
+
+        <!-- Master Controls Bar -->
+        <div class="studio-toolbar card">
+          <div class="toolbar-group">
+            <label for="presetSelect" class="field-label">Preset Groove</label>
+            <select id="presetSelect" class="input-select">
+              <option value="afrobeats">Afrobeats (108 BPM)</option>
+              <option value="lofi">Lo-Fi Chill (84 BPM)</option>
+              <option value="trap">Trap / Hip-Hop (140 BPM)</option>
+              <option value="boombap">Boom Bap (92 BPM)</option>
+              <option value="house">House / Dance (124 BPM)</option>
+              <option value="synthwave">Synthwave (112 BPM)</option>
+              <option value="reggaeton">Reggaeton (96 BPM)</option>
+              <option value="empty">Empty Canvas</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group">
+            <label for="bpmSlider" class="field-label">Tempo: <strong id="bpmValue">108</strong> BPM</label>
+            <div class="inline-row">
+              <input type="range" id="bpmSlider" min="60" max="200" value="108" />
+              <button id="tapTempoBtn" class="btn btn-xs" title="Tap repeatedly to set BPM">Tap</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <label for="swingSlider" class="field-label">Swing: <strong id="swingValue">12%</strong></label>
+            <input type="range" id="swingSlider" min="0" max="50" value="12" />
+          </div>
+
+          <div class="toolbar-group">
+            <label for="keySelect" class="field-label">Key / Scale</label>
+            <select id="keySelect" class="input-select">
+              <option value="C_minor">C Minor</option>
+              <option value="C_major">C Major</option>
+              <option value="A_minor">A Minor</option>
+              <option value="G_major">G Major</option>
+              <option value="F_minor">F Minor</option>
+              <option value="D_minor">D Minor</option>
+              <option value="E_minor">E Minor</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group fx-sliders">
+            <div>
+              <label for="reverbSlider" class="field-label">Reverb <span id="reverbValue">25%</span></label>
+              <input type="range" id="reverbSlider" min="0" max="100" value="25" />
+            </div>
+            <div>
+              <label for="delaySlider" class="field-label">Delay <span id="delayValue">15%</span></label>
+              <input type="range" id="delaySlider" min="0" max="100" value="15" />
+            </div>
+            <div>
+              <label for="masterVolSlider" class="field-label">Master <span id="masterVolValue">80%</span></label>
+              <input type="range" id="masterVolSlider" min="0" max="100" value="80" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequencer Actions & Category Filter -->
+        <div class="sequencer-controls-bar">
+          <div class="filter-pills" id="instrumentFilters" role="group" aria-label="Filter instruments">
+            <button class="pill active" data-filter="all">All Instruments (14)</button>
+            <button class="pill" data-filter="drums">Drums &amp; Perc (6)</button>
+            <button class="pill" data-filter="bass">Bass (2)</button>
+            <button class="pill" data-filter="keys">Keys &amp; Strings (4)</button>
+            <button class="pill" data-filter="leads">Leads &amp; World (2)</button>
+          </div>
+
+          <div class="seq-right-actions">
+            <div class="bar-switcher" id="barSwitcher">
+              <button class="btn btn-xs active" data-bar="0">Bar 1 (1–16)</button>
+              <button class="btn btn-xs" data-bar="1">Bar 2 (17–32)</button>
+              <label class="toggle-chip" title="Play both 16-step bars in a 32-step loop">
+                <input type="checkbox" id="twoBarToggle" />
+                <span>32-Step Loop</span>
+              </label>
+            </div>
+            <button id="randomizeBeatBtn" class="btn btn-secondary btn-sm">🎲 Randomize</button>
+            <button id="clearBeatBtn" class="btn btn-ghost btn-sm">🗑 Clear</button>
+          </div>
+        </div>
+
+        <!-- Step Sequencer Grid -->
+        <div class="sequencer-wrapper card">
+          <div class="step-header-row" id="stepHeaderRow">
+            <div class="track-info-header">
+              <span>Instrument</span>
+              <span class="hint-text">Click pad to audition</span>
+            </div>
+            <div class="step-numbers" id="stepNumbers"></div>
+          </div>
+          <div id="sequencerTracks" class="sequencer-tracks"></div>
+        </div>
+
+        <!-- Live Instrument Keyboard / Pad Deck -->
+        <div class="live-deck card">
+          <div class="live-deck-header">
+            <div class="inline-row">
+              <h3>🎹 Live Instrument Keyboard</h3>
+              <select id="liveInstrumentSelect" class="input-select input-sm"></select>
+              <span class="badge-muted">Use keys A–L (white) &amp; W,E,T,Y,U (black)</span>
+            </div>
+            <div class="inline-row">
+              <label class="toggle-chip">
+                <input type="checkbox" id="chordModeToggle" />
+                <span>Auto-Chord Mode</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="highlightScaleToggle" checked />
+                <span>Highlight Current Key</span>
+              </label>
+              <button id="toggleDeckBtn" class="btn btn-ghost btn-xs">Collapse</button>
+            </div>
+          </div>
+          <div id="liveDeckBody" class="live-deck-body">
+            <div id="livePiano" class="piano-keyboard"></div>
+          </div>
+        </div>
+
+        <!-- Quick Drum Pads -->
+        <div class="quick-pads card">
+          <div class="quick-pads-head">
+            <h3>🥁 Live Drum &amp; FX Pads <span class="badge-muted">Keys 1–8</span></h3>
+            <span class="hint-text">Tap pads to jam over your beat</span>
+          </div>
+          <div id="drumPadsGrid" class="drum-pads-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== LYRICS GENERATOR TAB ==================== -->
+      <section id="tab-lyrics" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Lyrics Generator &amp; Songwriter Studio</h1>
+            <p class="subtitle">Generate structured songs with custom genre, mood, and rhyme schemes—swap any line, find rhymes, and write along to your beat.</p>
+          </div>
+          <div class="header-actions">
+            <button id="toggleBeatWithLyricsBtn" class="btn btn-secondary">▶ Play My Beat</button>
+            <button id="saveLyricsBtn" class="btn btn-secondary">💾 Save Song</button>
+            <button id="copyLyricsBtn" class="btn btn-secondary">📋 Copy</button>
+            <button id="downloadLyricsBtn" class="btn btn-primary">⬇ Download .txt</button>
+          </div>
+        </div>
+
+        <div class="lyrics-layout">
+          <!-- Controls Column -->
+          <aside class="lyrics-sidebar">
+            <div class="card">
+              <h3>Song Settings</h3>
+              <div class="form-field">
+                <label for="lyricTopic">Topic or Storyline</label>
+                <input type="text" id="lyricTopic" class="input-text" placeholder="e.g., Late night drive through the city" value="Chasing city lights at midnight" />
+                <div class="chip-row" id="topicChips">
+                  <button class="chip" data-topic="Late night drive">Late night drive</button>
+                  <button class="chip" data-topic="Rising from doubt">Rising from doubt</button>
+                  <button class="chip" data-topic="Summer love">Summer love</button>
+                  <button class="chip" data-topic="Finding peace">Finding peace</button>
+                  <button class="chip" data-topic="Dancing till sunrise">Sunrise party</button>
+                  <button class="chip" data-topic="Starting over">Starting over</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="lyricGenre">Genre / Style</label>
+                  <select id="lyricGenre" class="input-select">
+                    <option value="pop">Pop</option>
+                    <option value="hiphop">Hip-Hop / Rap</option>
+                    <option value="rnb">R&amp;B / Soul</option>
+                    <option value="lofi">Lo-Fi / Indie</option>
+                    <option value="rock">Rock</option>
+                    <option value="country">Country</option>
+                    <option value="edm">EDM / Dance</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="lyricMood">Mood / Vibe</label>
+                  <select id="lyricMood" class="input-select">
+                    <option value="uplifting">Uplifting</option>
+                    <option value="melancholic">Melancholic</option>
+                    <option value="energetic">Energetic</option>
+                    <option value="romantic">Romantic</option>
+                    <option value="chill">Chill / Dreamy</option>
+                    <option value="confident">Confident</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="lyricStructure">Structure</label>
+                  <select id="lyricStructure" class="input-select">
+                    <option value="full">Full Song</option>
+                    <option value="hook_verse">Verse + Chorus</option>
+                    <option value="rap">Rap 16 + Hook</option>
+                    <option value="ballad">Short Ballad</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="lyricRhyme">Rhyme Scheme</label>
+                  <select id="lyricRhyme" class="input-select">
+                    <option value="ABAB">ABAB (Alternating)</option>
+                    <option value="AABB">AABB (Couplets)</option>
+                    <option value="ABCB">ABCB (Smooth)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="generateLyricsBtn" class="btn btn-primary btn-block btn-lg">
+                ✨ Generate Lyrics
+              </button>
+            </div>
+
+            <!-- Rhyme Finder Tool -->
+            <div class="card">
+              <h3>🔎 Instant Rhyme Finder</h3>
+              <p class="hint-text">Type a word to spark rhymes &amp; mood vocabulary.</p>
+              <div class="inline-row">
+                <input type="text" id="rhymeInput" class="input-text" placeholder="Try: night, gold, dream, rain..." />
+                <button id="findRhymeBtn" class="btn btn-secondary">Find</button>
+              </div>
+              <div class="chip-row" id="rhymeQuickWords">
+                <button class="chip" data-rhyme="night">night</button>
+                <button class="chip" data-rhyme="heart">heart</button>
+                <button class="chip" data-rhyme="fire">fire</button>
+                <button class="chip" data-rhyme="time">time</button>
+                <button class="chip" data-rhyme="dream">dream</button>
+                <button class="chip" data-rhyme="road">road</button>
+              </div>
+              <div id="rhymeResults" class="rhyme-results"></div>
+            </div>
+
+            <!-- Saved Songs -->
+            <div class="card">
+              <div class="card-head-row">
+                <h3>📚 Saved Songs</h3>
+                <span id="savedSongsCount" class="badge-muted">0</span>
+              </div>
+              <div id="savedSongsList" class="saved-list"></div>
+            </div>
+          </aside>
+
+          <!-- Main Lyrics Canvas -->
+          <div class="lyrics-workspace">
+            <div class="card lyrics-meta-bar">
+              <div class="song-title-box">
+                <label for="songTitleInput" class="field-label">Song Title</label>
+                <input type="text" id="songTitleInput" class="song-title-input" value="Midnight Avenue" />
+              </div>
+              <div class="meta-badges" id="lyricsMetaBadges">
+                <span class="badge-accent" id="suggestedChordsBadge">Chords: Am – F – C – G</span>
+                <span class="badge-muted" id="wordCountBadge">0 words</span>
+                <span class="badge-muted" id="tempoMatchBadge">Match BPM: 108</span>
+              </div>
+            </div>
+
+            <div id="lyricsSectionsContainer" class="lyrics-sections"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TEACH ME TAB ==================== -->
+      <section id="tab-teach" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Teach Me — Interactive Music Lab</h1>
+            <p class="subtitle">Learn chords, scales, rhythm, songwriting, and sound roles by hearing and playing every concept live.</p>
+          </div>
+          <div class="progress-card">
+            <div class="progress-label">
+              <span>Learning Progress</span>
+              <strong id="teachProgressText">0 / 5 Completed</strong>
+            </div>
+            <div class="progress-bar">
+              <div id="teachProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="teachFilters">
+          <button class="pill active" data-teach-filter="all">All Labs</button>
+          <button class="pill" data-teach-filter="theory">Chords &amp; Scales</button>
+          <button class="pill" data-teach-filter="rhythm">Beats &amp; Rhythm</button>
+          <button class="pill" data-teach-filter="songwriting">Songwriting</button>
+          <button class="pill" data-teach-filter="instruments">Instrument Roles</button>
+          <button class="pill" data-teach-filter="quiz">Ear Quiz</button>
+        </div>
+
+        <!-- Lab 1: Interactive Scale & Chord Explorer -->
+        <div class="card teach-module" data-teach-cat="theory">
+          <div class="module-head">
+            <div>
+              <span class="module-tag tag-violet">Theory &amp; Harmony</span>
+              <h2>Interactive Scale &amp; Chord Explorer</h2>
+              <p class="hint-text">Pick a key and scale to light up notes that always sound good together. Click any chord pill to hear how tension &amp; release feel.</p>
+            </div>
+            <label class="complete-toggle">
+              <input type="checkbox" data-lesson-id="scale-explorer" />
+              <span>Mark Complete</span>
+            </label>
+          </div>
+
+          <div class="explorer-controls">
+            <div class="inline-row">
+              <label for="teachRootSelect">Root:</label>
+              <select id="teachRootSelect" class="input-select input-sm">
+                <option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                <option value="F">F</option><option value="G">G</option><option value="A">A</option><option value="B">B</option>
+              </select>
+            </div>
+            <div class="inline-row">
+              <label for="teachScaleSelect">Scale:</label>
+              <select id="teachScaleSelect" class="input-select input-sm">
+                <option value="major">Major (Happy / Bright)</option>
+                <option value="minor">Natural Minor (Emotional / Moody)</option>
+                <option value="pentatonic_minor">Pentatonic Minor (Soul / Hip-Hop)</option>
+                <option value="pentatonic_major">Pentatonic Major (Catchy Pop)</option>
+                <option value="blues">Blues (Gritty / Expressive)</option>
+              </select>
+            </div>
+            <button id="playScaleBtn" class="btn btn-primary btn-sm">▶ Play Scale</button>
+            <button id="playProgressionBtn" class="btn btn-secondary btn-sm">♫ Play Hit Progression</button>
+          </div>
+
+          <div id="teachScaleNotes" class="scale-notes-row"></div>
+          <div id="teachPiano" class="piano-keyboard piano-teach"></div>
+          <div id="teachChordsRow" class="chords-row"></div>
+        </div>
+
+        <!-- Lab 2: Classic Beat Patterns Breakdown -->
+        <div class="card teach-module" data-teach-cat="rhythm">
+          <div class="module-head">
+            <div>
+              <span class="module-tag tag-amber">Beats &amp; Rhythm</span>
+              <h2>5 Iconic Drum Grooves Decoded</h2>
+              <p class="hint-text">See how Kick, Snare, and Hi-Hat create totally different genres. Audition each pattern or send it straight to your Beat Maker!</p>
+            </div>
+            <label class="complete-toggle">
+              <input type="checkbox" data-lesson-id="rhythm-lab" />
+              <span>Mark Complete</span>
+            </label>
+          </div>
+          <div id="rhythmLessonsGrid" class="rhythm-lessons-grid"></div>
+        </div>
+
+        <!-- Lab 3: Songwriting Foundations -->
+        <div class="card teach-module" data-teach-cat="songwriting">
+          <div class="module-head">
+            <div>
+              <span class="module-tag tag-cyan">Songwriting</span>
+              <h2>Song Structure, Hooks &amp; Rhyme Blueprint</h2>
+              <p class="hint-text">Master the building blocks behind memorable songs and choruses.</p>
+            </div>
+            <label class="complete-toggle">
+              <input type="checkbox" data-lesson-id="songwriting-basics" />
+              <span>Mark Complete</span>
+            </label>
+          </div>
+          <div id="songwritingLessonsGrid" class="info-cards-grid"></div>
+        </div>
+
+        <!-- Lab 4: Instrument Roles & Frequency Map -->
+        <div class="card teach-module" data-teach-cat="instruments">
+          <div class="module-head">
+            <div>
+              <span class="module-tag tag-emerald">Mixing &amp; Sound</span>
+              <h2>Instrument Guide: Where Every Sound Lives</h2>
+              <p class="hint-text">Click "Listen" on any instrument to audition it and learn its frequency range and role in a mix.</p>
+            </div>
+            <label class="complete-toggle">
+              <input type="checkbox" data-lesson-id="instrument-guide" />
+              <span>Mark Complete</span>
+            </label>
+          </div>
+          <div id="instrumentGuideGrid" class="instrument-guide-grid"></div>
+        </div>
+
+        <!-- Lab 5: Beat & Ear Training Quiz -->
+        <div class="card teach-module" data-teach-cat="quiz">
+          <div class="module-head">
+            <div>
+              <span class="module-tag tag-rose">Interactive Quiz</span>
+              <h2>Music Ear &amp; Production Quiz</h2>
+              <p class="hint-text">Train your ears! Listen to chords and answer quick questions about theory and beat making.</p>
+            </div>
+            <label class="complete-toggle">
+              <input type="checkbox" data-lesson-id="ear-quiz" />
+              <span>Mark Complete</span>
+            </label>
+          </div>
+          <div id="quizContainer" class="quiz-box"></div>
+        </div>
+      </section>
+
+      <!-- ==================== HELP ME TAB ==================== -->
+      <section id="tab-help" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Help Me — Studio Guide &amp; Song Doctor</h1>
+            <p class="subtitle">Get unstuck fast with interactive troubleshooting, audio checks, shortcuts, and creative challenges.</p>
+          </div>
+          <div class="header-actions">
+            <button id="testAudioBtn" class="btn btn-primary">🔊 Test Audio Engine</button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="help-search-card card">
+          <input type="search" id="helpSearchInput" class="input-search" placeholder="Search help topics, troubleshooting, shortcuts, WAV export, rhymes..." />
+          <span id="audioStatusPill" class="status-pill">Audio Ready on First Click</span>
+        </div>
+
+        <!-- Quick-Start + Random Challenge -->
+        <div class="help-top-grid">
+          <div class="card">
+            <h3>🚀 Quick-Start Checklist (Make a Track in 2 Minutes)</h3>
+            <ol class="quickstart-steps">
+              <li>
+                <div>
+                  <strong>Pick a groove &amp; tempo</strong>
+                  <p>Choose a preset like <em>Lo-Fi Chill</em> or <em>Afrobeats</em>, then tap pads to toggle steps.</p>
+                </div>
+                <button class="btn btn-xs btn-secondary" data-jump-tab="beatmaker">Open Beat Maker</button>
+              </li>
+              <li>
+                <div>
+                  <strong>Add bass &amp; melody</strong>
+                  <p>Switch to the <em>Keys &amp; Strings</em> filter and change note pitches on each melodic row.</p>
+                </div>
+                <button class="btn btn-xs btn-secondary" data-jump-tab="beatmaker">Add Instruments</button>
+              </li>
+              <li>
+                <div>
+                  <strong>Write matching lyrics</strong>
+                  <p>Open Lyrics, pick a mood matching your key, and hit <em>Play My Beat</em> to test your flow.</p>
+                </div>
+                <button class="btn btn-xs btn-secondary" data-jump-tab="lyrics">Open Lyrics</button>
+              </li>
+              <li>
+                <div>
+                  <strong>Save or Export WAV</strong>
+                  <p>Keep your beat saved in your browser or export a real <code>.wav</code> audio file anytime.</p>
+                </div>
+                <button class="btn btn-xs btn-secondary" id="helpExportTipBtn">Learn More</button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="card challenge-card">
+            <span class="module-tag tag-amber">Creative Spark</span>
+            <h3>Beat &amp; Song Challenge Generator</h3>
+            <p class="hint-text">Stuck staring at a blank screen? Spin up a fun constraint to spark your next track.</p>
+            <div id="challengeOutput" class="challenge-output"></div>
+            <div class="inline-row">
+              <button id="newChallengeBtn" class="btn btn-primary">🎲 New Challenge</button>
+              <button id="applyChallengeBtn" class="btn btn-secondary">⚡ Apply to Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Song Doctor -->
+        <div class="card">
+          <h3>🩺 Song Doctor — What Do You Need Help Fixing?</h3>
+          <p class="hint-text">Click a symptom below for instant, practical fixes and one-click actions.</p>
+          <div id="doctorSymptomsGrid" class="doctor-grid"></div>
+          <div id="doctorSolutionBox" class="doctor-solution hidden"></div>
+        </div>
+
+        <!-- Keyboard Shortcuts & FAQs -->
+        <div class="help-bottom-grid">
+          <div class="card">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <table class="shortcuts-table">
+              <thead><tr><th>Key</th><th>Action</th></tr></thead>
+              <tbody id="shortcutsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>❓ Frequently Asked Questions</h3>
+            <div id="faqAccordion" class="faq-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Saved Beats Modal -->
+    <div id="savedBeatsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="savedBeatsTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="savedBeatsTitle">📂 Saved Beats</h3>
+          <button id="closeModalBtn" class="btn-ghost-sm" aria-label="Close">✕</button>
+        </div>
+        <div id="savedBeatsList" class="saved-beats-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/lyrics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
