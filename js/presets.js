@@ -1,4 +1,4 @@
-// SoundForge Data, Instruments, Music Theory, Presets, Lessons & Help Content
+// MusicallyPerfection Data, Instruments, Music Theory, Presets, Lessons & Help Content
 
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
@@ -472,11 +472,11 @@ const FAQ_DATA = [
   },
   {
     q: 'How do I export my beat as an audio file?',
-    a: 'Click "Export WAV" in the top right of Beat Maker. SoundForge renders your full loop offline (including Swing, Reverb, Delay, and Mutes) and downloads a crisp .wav file ready for editing or sharing.'
+    a: 'Click "Export WAV" in the top right of Beat Maker. MusicallyPerfection renders your full loop offline (including Swing, Reverb, Delay, and Mutes) and downloads a crisp .wav file ready for editing or sharing.'
   },
   {
     q: 'Where are my saved beats and songs stored?',
-    a: 'They are saved privately right inside your browser using localStorage, so they stay available next time you open SoundForge on this device.'
+    a: 'They are saved privately right inside your browser using localStorage, so they stay available next time you open MusicallyPerfection on this device.'
   },
   {
     q: 'How do I sing or rap lyrics in time with my beat?',

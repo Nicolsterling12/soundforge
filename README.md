@@ -1,4 +1,4 @@
-# SoundForge — Music Studio
+# MusicallyPerfection — Music Studio
 
 A browser-based music studio with a **14-instrument Beat Maker**, **Lyrics Generator**, **Teach Me** interactive learning lab, and **Help Me** troubleshooting & challenge center.
 

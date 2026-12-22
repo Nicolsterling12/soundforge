@@ -1,4 +1,4 @@
-// SoundForge Lyrics Generator, Rhyme Finder & Syllable Counter
+// MusicallyPerfection Lyrics Generator, Rhyme Finder & Syllable Counter
 
 const RHYME_FAMILIES = {
   light: ['light', 'night', 'bright', 'sight', 'flight', 'tonight', 'heights', 'right', 'tight', 'kite'],

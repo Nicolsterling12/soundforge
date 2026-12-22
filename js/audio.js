@@ -1,6 +1,6 @@
-// SoundForge Web Audio API Synthesizer & Offline WAV Export Engine
+// MusicallyPerfection Web Audio API Synthesizer & Offline WAV Export Engine
 
-class SoundForgeAudio {
+class MusicallyPerfectionAudio {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
@@ -632,4 +632,4 @@ class SoundForgeAudio {
   }
 }
 
-window.soundEngine = new SoundForgeAudio();
+window.soundEngine = new MusicallyPerfectionAudio();

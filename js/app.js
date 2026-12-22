@@ -1,4 +1,4 @@
-// SoundForge Studio Main Controller
+// MusicallyPerfection Studio Main Controller
 
 const STORAGE_KEYS = {
   beats: 'soundforge_saved_beats_v1',
@@ -1188,7 +1188,7 @@ function bindEvents() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `soundforge-beat-${state.bpm}bpm.wav`;
+      a.download = `musicallyperfection-beat-${state.bpm}bpm.wav`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       toast('✅ Downloaded WAV beat!');
