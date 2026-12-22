@@ -718,6 +718,91 @@
       </div>
     </div>
 
+    <!-- Floating Right-Edge Side Tab: Instrument & Chord Practice -->
+    <button id="practiceSideTab" class="practice-side-tab" aria-controls="practiceDrawer" aria-expanded="false" title="Open Chord &amp; Instrument Practice Drawer">
+      <span class="side-tab-icons" aria-hidden="true">🎸</span>
+      <span>Practice Chords</span>
+    </button>
+
+    <div id="practiceBackdrop" class="practice-backdrop hidden"></div>
+
+    <aside id="practiceDrawer" class="practice-drawer" aria-hidden="true" aria-label="Instrument and Chord Practice Side Tab">
+      <div class="practice-drawer-head">
+        <div>
+          <h2>🎵 Chord &amp; Instrument Lab</h2>
+          <p class="hint-text">Practice chords &amp; grooves on Guitar, Bass, Piano, and Drums.</p>
+        </div>
+        <button id="closePracticeBtn" class="btn-ghost-sm" aria-label="Close practice drawer">✕</button>
+      </div>
+
+      <!-- Instrument Selector -->
+      <div class="practice-inst-tabs" id="practiceInstTabs" role="tablist" aria-label="Practice Instrument">
+        <button class="practice-inst-btn active" data-pinst="guitar" role="tab">🎸 Guitar</button>
+        <button class="practice-inst-btn" data-pinst="bass" role="tab">🎶 Bass</button>
+        <button class="practice-inst-btn" data-pinst="piano" role="tab">🎹 Piano</button>
+        <button class="practice-inst-btn" data-pinst="drums" role="tab">🥁 Drums</button>
+      </div>
+
+      <!-- Shared Chord Picker (shown for Guitar, Bass, Piano) -->
+      <div id="practiceChordControls" class="practice-section">
+        <div class="practice-row-between">
+          <label for="practiceRootSelect" class="field-label">Root Note</label>
+          <span id="practiceChordBadge" class="badge-accent">C Major • C – E – G</span>
+        </div>
+        <div id="practiceRootGrid" class="practice-root-grid"></div>
+
+        <label class="field-label" style="margin-top:10px;">Chord Type</label>
+        <div id="practiceQualityGrid" class="practice-quality-grid"></div>
+        <p id="practiceChordTip" class="hint-text" style="margin-top:6px;"></p>
+      </div>
+
+      <!-- Instrument Interactive View -->
+      <div id="practiceVisualCard" class="practice-visual-card"></div>
+
+      <!-- Action Buttons -->
+      <div id="practiceActionsRow" class="practice-actions-row"></div>
+
+      <!-- Chord Progression Trainer -->
+      <div class="practice-section practice-prog-box">
+        <div class="practice-row-between">
+          <h3>Chord Progression Trainer</h3>
+          <button id="practiceProgPlayBtn" class="btn btn-primary btn-xs">▶ Loop Progression</button>
+        </div>
+        <select id="practiceProgSelect" class="input-select input-sm" style="width:100%; margin:6px 0 8px;">
+          <option value="pop">Pop Anthem (C – G – Am – F)</option>
+          <option value="emotional">Emotional Minor (Am – F – C – G)</option>
+          <option value="lofi">Smooth Lo-Fi (Dm7 – G7 – Cmaj7 – Am7)</option>
+          <option value="rock">Classic Rock (E – A – B – E)</option>
+          <option value="blues">Blues Jam (A7 – D7 – A7 – E7)</option>
+        </select>
+        <div id="practiceProgChords" class="practice-prog-chords"></div>
+      </div>
+
+      <!-- Backing Drum Groove while practicing -->
+      <div class="practice-section practice-backing-box">
+        <div class="practice-row-between">
+          <h3>🥁 Backing Drum Beat</h3>
+          <button id="practiceDrumToggleBtn" class="btn btn-secondary btn-xs">▶ Start Drums</button>
+        </div>
+        <div class="form-grid-2" style="margin-top:6px;">
+          <div>
+            <label for="practiceDrumStyle" class="field-label">Groove</label>
+            <select id="practiceDrumStyle" class="input-select input-sm" style="width:100%;">
+              <option value="pop">Pop 4/4</option>
+              <option value="lofi">Lo-Fi Chill</option>
+              <option value="rock">Rock Drive</option>
+              <option value="trap">Trap Beat</option>
+              <option value="reggaeton">Reggaeton</option>
+            </select>
+          </div>
+          <div>
+            <label for="practiceDrumBpm" class="field-label">Tempo: <span id="practiceDrumBpmVal">96</span> BPM</label>
+            <input type="range" id="practiceDrumBpm" min="60" max="160" value="96" style="width:100%; margin-top:6px;" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
     <!-- Toast Container -->
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
   </div>
@@ -726,5 +811,6 @@
   <script src="js/audio.js"></script>
   <script src="js/lyrics.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/practice.js"></script>
 </body>
 </html>
