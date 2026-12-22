@@ -1510,6 +1510,24 @@ function renderAccountUI() {
   $('#statSavedBeats').textContent = String(savedBeats);
   $('#statSavedSongs').textContent = String(savedSongs);
   $('#statLessonsDone').textContent = `${doneCount} / 5`;
+
+  const nextBillEl = $('#profileNextBilling');
+  if (nextBillEl) nextBillEl.textContent = getNextThirdOfMonth();
+}
+
+function getNextThirdOfMonth() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let month = now.getMonth();
+  if (now.getDate() >= 3) {
+    month += 1;
+    if (month > 11) {
+      month = 0;
+      year += 1;
+    }
+  }
+  const nextDate = new Date(year, month, 3);
+  return nextDate.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
 function bindAccountEvents() {
@@ -1556,6 +1574,8 @@ function bindAccountEvents() {
       salt,
       passwordHash,
       role: 'Producer',
+      plan: 'Monthly Studio ($10.00/mo)',
+      billingDay: 3,
       joined: new Date().toLocaleDateString(),
     });
     saveUsers(users);
@@ -1563,7 +1583,7 @@ function bindAccountEvents() {
     $('#signUpForm').reset();
     updatePasswordStrength('');
     renderAccountUI();
-    toast(`🎉 Welcome to MusicallyPerfection, ${name}!`);
+    toast(`🎉 Welcome to MusicallyPerfection, ${name}! Plan: $10.00/mo (3rd of each month).`);
   });
 
   $('#signInForm').addEventListener('submit', async (e) => {

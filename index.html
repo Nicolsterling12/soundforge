@@ -623,8 +623,19 @@
                 <label for="signUpConfirm">Confirm Password</label>
                 <input type="password" id="signUpConfirm" class="input-text" placeholder="Re-enter your password" minlength="6" required />
               </div>
+
+              <!-- Monthly Membership Pricing Summary -->
+              <div class="pricing-box">
+                <div class="pricing-head">
+                  <span class="pricing-label">Monthly Studio Membership</span>
+                  <span class="pricing-amount">$10.00<small>/month</small></span>
+                </div>
+                <p class="pricing-schedule">Billed automatically on the <strong>3rd of each month</strong> after sign up.</p>
+                <small class="hint-text">No real payment is charged in this browser preview.</small>
+              </div>
+
               <div id="signUpError" class="auth-error hidden" role="alert"></div>
-              <button type="submit" class="btn btn-primary btn-block btn-lg">Create Music Account</button>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Create Music Account ($10.00/mo)</button>
               <p class="auth-switch-hint">
                 Already have an account?
                 <button type="button" class="link-btn" id="jumpToSignInBtn">Sign in here</button>
@@ -639,6 +650,13 @@
           <div class="card auth-perks-card">
             <span class="module-tag tag-green">Member Perks</span>
             <h2>Your Creative Hub</h2>
+            <div class="perks-price-banner">
+              <span class="perks-price-big">$10.00</span>
+              <div>
+                <strong>per month</strong>
+                <small>Billed on the 3rd of each month</small>
+              </div>
+            </div>
             <p class="hint-text">Keep your music journey organized inside MusicallyPerfection:</p>
             <ul class="perks-list">
               <li><span class="perk-dot dot-green"></span> Track your saved beats, custom lyrics, and Teach Me progress in one dashboard.</li>
@@ -677,6 +695,15 @@
               <span class="stat-value" id="statLessonsDone">0 / 5</span>
               <span class="stat-label">Teach Me Lessons</span>
             </div>
+          </div>
+
+          <div class="billing-summary-card">
+            <div>
+              <span class="module-tag tag-green">Active Plan</span>
+              <h3>Monthly Studio Membership — <span class="billing-price">$10.00 / month</span></h3>
+              <p class="hint-text">Billing schedule: <strong>3rd of each month</strong> • Next billing date: <strong id="profileNextBilling">January 3</strong></p>
+            </div>
+            <span class="status-pill">3rd Monthly</span>
           </div>
 
           <form id="updateProfileForm" class="profile-edit-form">
